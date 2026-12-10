@@ -99,5 +99,4 @@ The SMART-9N protocol this tool supports is described in:
 
 A manuscript describing `trimTSO` itself is in preparation.
 
-Analysis scripts accompanying the study are maintained in a separate
-repository (`trimTSO-paper-analysis`).
+Analysis scripts & workflow: https://github.com/ncphri/trimTSO-paper-analysis
