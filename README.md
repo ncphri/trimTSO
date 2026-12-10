@@ -93,9 +93,9 @@ bd981218ba4012fdfa46cfc8356d09c7  trimTSO_v3fixP_J2_pairfix.cpp
 
 The SMART-9N protocol this tool supports is described in:
 
-> Claro IM, MacInnes BM, Manchester C, et al. Rapid viral metagenomics using
-> SMART-9N amplification and nanopore sequencing. *Wellcome Open Research*
-> 2021; 6:241. (PMC10189296, PMID 37224315)
+> Claro IM, Ramundo MS, Coletti TM, et al. Rapid viral metagenomics using
+> SMART-9N amplification and nanopore sequencing. *Wellcome Open Research*.
+> 2021;6:241 (v2 2023). (PMC10189296, PMID 37224315)
 
 A manuscript describing `trimTSO` itself is in preparation.
 
