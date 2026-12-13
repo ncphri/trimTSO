@@ -9,14 +9,15 @@ multi-threading and optional gzip streaming output.
 This repository contains the **adopted release version**:
 
 - `trimTSO_v3fixP_J2_pairfix.cpp` — the tool as a single C++ source file
-  (v3fixP + junction rescue `-J` + pairfix).
-- `TSO2H2.fa` — the adapter FASTA used with `-f` in the adopted configuration.
-  It contains the 30-mer TSO `AAGCAGTGGTATCAACGCAGAGTACATGGG` plus the
-  appended 25-mer primer `AAGCAGTGGTATCAACGCAGAGTAC`
-  (`PRIMER_FWD25`, the first 25 bp of the 30-mer), used to catch tiled-PCR
-  primer remnants at junctions.
-- `TSO2.fa` — the plain 30-mer TSO adapter set (forward + reverse-complement),
-  kept for provenance / comparison.
+  (published build, release tag v1.0.0).
+- Adapter FASTA files are environment-dependent (user-supplied) and are
+  **not included** in this repository; pass your own multi-FASTA with `-f`.
+  For reference, the adopted evaluation configuration (`TSO2H2.fa`) contains
+  the 30-mer TSO `AAGCAGTGGTATCAACGCAGAGTACATGGG` plus the appended 25-mer
+  primer `AAGCAGTGGTATCAACGCAGAGTAC` (`PRIMER_FWD25`, the first 25 bp of the
+  30-mer) used to catch tiled-PCR primer remnants at junctions; the plain
+  30-mer TSO adapter set (forward + reverse-complement) is `TSO2.fa`. The
+  manuscript documents these sequences.
 
 The `pairfix` component normalizes read identifiers when pairing mates:
 read names are compared on their base name, stripping a trailing `/1` or `/2`
@@ -34,13 +35,13 @@ g++ -O2 -std=c++17 -pthread -o trimTSO trimTSO_v3fixP_J2_pairfix.cpp -lz
 ## Usage
 
 ```bash
-./trimTSO -i input.fastq.gz -o output -f TSO2H2.fa -t 8 -g
+./trimTSO -i input.fastq.gz -o output -f adapters.fa -t 8 -g
 ```
 
 Paired-end:
 
 ```bash
-./trimTSO -i R1.fastq.gz -I R2.fastq.gz -o out_R1 -O out_R2 -f TSO2H2.fa -t 8 -g
+./trimTSO -i R1.fastq.gz -I R2.fastq.gz -o out_R1 -O out_R2 -f adapters.fa -t 8 -g
 ```
 
 ### Options (from `./trimTSO -h`)
@@ -71,7 +72,7 @@ Optional:
 | `-g` | gzip output, streamed directly to .fastq.gz (default: false) |
 | `-Z` | with -g, use gzip level 1 instead of 4 (faster, larger files; same as cutadapt -Z) |
 
-Junction rescue (off by default; without `-J` output is identical to v3fixP):
+Junction rescue (off by default):
 
 | Option | Description |
 |---|---|
@@ -85,8 +86,6 @@ Junction rescue (off by default; without `-J` output is identical to v3fixP):
 
 ```
 bd981218ba4012fdfa46cfc8356d09c7  trimTSO_v3fixP_J2_pairfix.cpp
-6a62d40cc5965e429d09807f73bd457f  TSO2H2.fa
-584d54435a810348a2c7b03134fa84f2  TSO2.fa
 ```
 
 ## Citation
