@@ -8,8 +8,8 @@ multi-threading and optional gzip streaming output.
 
 This repository contains the **adopted release version**:
 
-- `trimTSO_v3fixP_J2_pairfix.cpp` — the tool as a single C++ source file
-  (published build, release tag v1.0.0).
+- `trimTSO.cpp` — the tool as a single C++ source file (published build,
+  release tag v1.0.0).
 - Adapter FASTA files are environment-dependent (user-supplied) and are
   **not included** in this repository; pass your own multi-FASTA with `-f`.
   For reference, the adopted evaluation configuration (`TSO2H2.fa`) contains
@@ -29,7 +29,7 @@ mismatched-pair calls (0 mis-paired reads observed).
 Requires a C++17 compiler and zlib. From the repository root:
 
 ```bash
-g++ -O2 -std=c++17 -pthread -o trimTSO trimTSO_v3fixP_J2_pairfix.cpp -lz
+g++ -O2 -std=c++17 -pthread -o trimTSO trimTSO.cpp -lz
 ```
 
 ## Usage
@@ -71,6 +71,9 @@ Optional:
 | `-p` | trim partial adapters (default: false) |
 | `-g` | gzip output, streamed directly to .fastq.gz (default: false) |
 | `-Z` | with -g, use gzip level 1 instead of 4 (faster, larger files; same as cutadapt -Z) |
+| `-x` | off | Enable internal TSO trimming: scan the full read length for adapter-derived fragments (adapter and its reverse complement) and discard them wholesale; reads shorter than 40 bp are not scanned; appends an `Internal_TSO_Trimmed_Fragments` line to the statistics file when active |
+| `-R ratio` | 0.7 | Seed length = round(ratio × adapter length); range-checked (0 < r ≤ 1) only when `-x` is active |
+| `-F bp` | 18 | Seed-length floor (seedFloor); range-checked (≥ 4) only when `-x` is active |
 
 Junction rescue (off by default):
 
@@ -85,7 +88,7 @@ Junction rescue (off by default):
 ## File integrity (md5)
 
 ```
-bd981218ba4012fdfa46cfc8356d09c7  trimTSO_v3fixP_J2_pairfix.cpp
+bd981218ba4012fdfa46cfc8356d09c7  trimTSO.cpp
 ```
 
 ## Citation
