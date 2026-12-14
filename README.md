@@ -71,15 +71,15 @@ Optional:
 | `-p` | trim partial adapters (default: false) |
 | `-g` | gzip output, streamed directly to .fastq.gz (default: false) |
 | `-Z` | with -g, use gzip level 1 instead of 4 (faster, larger files; same as cutadapt -Z) |
-| `-x` | off | Enable internal TSO trimming: scan the full read length for adapter-derived fragments (adapter and its reverse complement) and discard them wholesale; reads shorter than 40 bp are not scanned; appends an `Internal_TSO_Trimmed_Fragments` line to the statistics file when active |
-| `-R ratio` | 0.7 | Seed length = round(ratio × adapter length); range-checked (0 < r ≤ 1) only when `-x` is active |
-| `-F bp` | 18 | Seed-length floor (seedFloor); range-checked (≥ 4) only when `-x` is active |
+| `-x` | enable internal TSO trimming (default: off): scan the full read length for adapter-derived fragments (adapter and its reverse complement) and discard them wholesale; reads shorter than 40 bp are not scanned; appends an `Internal_TSO_Trimmed_Fragments` line to the statistics file when active |
+| `-R ratio` | seed length = round(ratio × adapter length) (default: 0.7); range-checked (0 < r ≤ 1) only when `-x` is active |
+| `-F bp` | seed-length floor (seedFloor) (default: 18); range-checked (≥ 4) only when `-x` is active |
 
-Junction rescue (off by default):
+Second-pass trim of short adapter remnants (off by default):
 
 | Option | Description |
 |---|---|
-| `-J` | enable junction rescue: learn adapter/insert junctions from trimmed ends, then trim residual adapter shorter than `-m` (1..m-1 bp) at untrimmed ends whose next `-j` bases match a learned junction and whose residual equals the bases seen before that junction. Reads the input 3 times (2 with `-V`). Useful for tiled-PCR primer remnants. |
+| `-J` | second-pass trim of short adapter remnants: learns adapter/insert junctions from trimmed ends, then trims residual adapter shorter than `-m` (1..m-1 bp) at untrimmed ends whose next `-j` bases match a learned junction and whose residual equals the bases seen before that junction. Reads the input 3 times (2 with `-V`). Useful for tiled-PCR primer remnants. |
 | `-j` | junction key length, 12..32 (default: 30) |
 | `-c` | min reads supporting a junction (default: 2) |
 | `-P` | min residual length to trim (default: 1) |
