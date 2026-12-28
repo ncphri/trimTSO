@@ -9,20 +9,30 @@ multi-threading and optional gzip streaming output.
 This repository contains the **adopted release version**:
 
 - `trimTSO.cpp` — the tool as a single C++ source file (published build,
-  release tag v1.0.0).
+  release tag v1.1.0).
 - Adapter FASTA files are environment-dependent (user-supplied) and are
   **not included** in this repository; pass your own multi-FASTA with `-f`.
-  For reference, the adopted evaluation configuration (`TSO2H2.fa`) contains
-  the 30-mer TSO `AAGCAGTGGTATCAACGCAGAGTACATGGG` plus the appended 25-mer
-  primer `AAGCAGTGGTATCAACGCAGAGTAC` (`PRIMER_FWD25`, the first 25 bp of the
-  30-mer) used to catch tiled-PCR primer remnants at junctions; the plain
-  30-mer TSO adapter set (forward + reverse-complement) is `TSO2.fa`. The
-  manuscript documents these sequences.
+  The adapter sequences used in the manuscript's evaluation are documented
+  in the manuscript.
 
 The `pairfix` component normalizes read identifiers when pairing mates:
 read names are compared on their base name, stripping a trailing `/1` or `/2`
-mate identifier if present. In internal validation this eliminated all
-mismatched-pair calls (0 mis-paired reads observed).
+mate identifier if present.
+
+## Version notes
+
+### v1.1.0 (2026-12-28)
+
+The default minimum adapter match length `-m` is raised from **10 to 13**,
+matching the adapter-overlap window used in the manuscript's benchmark. The
+previous default tolerated adapter matches that were too short, so reads
+without a TSO adapter could be cut by mistake; raising the default reduces
+that tolerance and makes such accidental cuts rare. The trade-off: adapter
+remnants shorter than the new default may survive trimming where the old
+default would have removed them. An explicit `-m 10` still reproduces the
+v1.0.0 behaviour exactly; the trimming behaviour is otherwise unchanged.
+
+See `CHANGELOG.md` for the full history.
 
 ## Build
 
@@ -61,7 +71,7 @@ Optional:
 | `-I` | input_reverse.fastq(.gz) (paired-end) |
 | `-O` | reverse_output |
 | `-s` | single_output |
-| `-m` | min_match_length (default: 10) |
+| `-m` | min_match_length (default: 13) |
 | `-l` | min_read_length (default: 0) |
 | `-n` | mismatch count (>=1) or mismatch rate per window (<1, e.g. 0.05) (default: 0.05) |
 | `-D` | max_indels_for_end_trim: indels count as errors within -n budget; fewest errors wins, ties -> longest (default: 1; 0 = mismatches only) |
@@ -88,7 +98,7 @@ Second-pass trim of short adapter remnants (off by default):
 ## File integrity (md5)
 
 ```
-bd981218ba4012fdfa46cfc8356d09c7  trimTSO.cpp
+fb239d45cf1f98052ecbe9fda74a5767  trimTSO.cpp
 ```
 
 ## Citation

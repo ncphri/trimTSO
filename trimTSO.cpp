@@ -2247,7 +2247,7 @@ std::vector<AdapterInfo> readAdaptersFromFASTA(const std::string& filename) {
 // ─── Main ───
 int main(int argc, char* argv[]) {
     std::string inputFile1, inputFile2, outputFile1, outputFile2, singleOutputFile, adapterFile;
-    int matchLength = 10;
+    int matchLength = 13;
     int minReadLength = 0;
     double maxMismatchValue = 0.05;
     int maxIndels = 1;
@@ -2299,7 +2299,7 @@ int main(int argc, char* argv[]) {
                           << "-I [input_reverse.fastq(.gz)] (paired-end)\n"
                           << "-O [reverse_output]\n"
                           << "-s [single_output]\n"
-                          << "-m min_match_length (default: 10)\n"
+                          << "-m min_match_length (default: 13)\n"
                           << "-l min_read_length (default: 0)\n"
                           << "-n mismatch count (>=1) or mismatch rate per window (<1, e.g. 0.05) (default: 0.05)\n"
                           << "-D max_indels_for_end_trim: indels count as errors within -n budget; fewest errors wins, ties -> longest (default: 1; 0 = mismatches only)\n"
